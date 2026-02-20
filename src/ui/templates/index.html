@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-section">
+    <h2>Enter a chord progression</h2>
+    <p>Type chord symbols (e.g. <code>C Am F G7</code>) or paste a URL to a chord sheet.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/search" class="search-form">
+        <div class="input-group">
+            <label>
+                <input type="radio" name="type" value="text" checked> Chord text
+            </label>
+            <label>
+                <input type="radio" name="type" value="url"> URL
+            </label>
+        </div>
+        <textarea name="input" rows="4" placeholder="C Am F G7&#10;or paste a URL to a chord page">{{ input_text or '' }}</textarea>
+        <button type="submit">Parse Chords</button>
+    </form>
+</section>
+{% endblock %}

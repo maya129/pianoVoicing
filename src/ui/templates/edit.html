@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="edit-section">
+    <h2>Review & Edit Chords</h2>
+    <p>Found <strong>{{ chords|length }}</strong> chords. Edit below if needed, then generate voicings.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="chord-preview">
+        {% for chord in chords %}
+        <span class="chord-badge">{{ chord }}</span>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="/optimize">
+        <textarea name="chords" rows="3">{{ chords_text }}</textarea>
+        <button type="submit">Generate Voicings</button>
+    </form>
+
+    <a href="/" class="back-link">Start over</a>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="tutorial-section">
+    <h2>Voicing Tutorial</h2>
+    <p class="meta">{{ steps|length }} chords &middot; Optimization cost: {{ total_cost }}</p>
+
+    <div class="navigation">
+        <button id="btn-prev" disabled>&larr; Previous</button>
+        <span id="step-counter">1 / {{ steps|length }}</span>
+        <button id="btn-next">Next &rarr;</button>
+    </div>
+
+    <div class="chord-display">
+        <h3 id="chord-name"></h3>
+    </div>
+
+    <div class="hands-container">
+        <div class="hand-section">
+            <h4>Right Hand</h4>
+            <div id="rh-notes" class="note-list"></div>
+        </div>
+        <div class="hand-section">
+            <h4>Left Hand</h4>
+            <div id="lh-notes" class="note-list"></div>
+        </div>
+    </div>
+
+    <div class="keyboard-container">
+        <canvas id="piano-keyboard" width="900" height="200"></canvas>
+    </div>
+
+    <div class="summary-toggle">
+        <button id="btn-summary">Show Full Progression</button>
+    </div>
+
+    <div id="summary-table" class="summary-table hidden">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Chord</th>
+                    <th>RH Voicing</th>
+                    <th>LH Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for step in steps %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ step.chord }}</td>
+                    <td>{% for n in step.rh_notes %}{{ n.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+                    <td>{% for n in step.lh_notes %}{{ n.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/" class="back-link">Start over</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const STEPS = {{ steps | tojson }};
+</script>
+<script src="{{ url_for('static', filename='piano.js') }}"></script>
+{% endblock %}
